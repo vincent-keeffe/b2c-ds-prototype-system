@@ -1,0 +1,6 @@
+<!-- VS Design System — Filter icon (three horizontal lines, descending width)
+     Token-bound color: currentColor (inherits from parent text).
+     Render at 20×20 (default). Used as the leading toggle in Filter Row. -->
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71129 5.33331H16.2887C17.2371 5.33331 17.2371 6.75589 16.2887 6.75589H3.71129C2.7629 6.75589 2.7629 5.33331 3.71129 5.33331ZM5.20874 9.07693H14.7231C15.6715 9.07693 15.6715 10.4995 14.7231 10.4995H5.20874C4.26035 10.4995 4.26035 9.07693 5.20874 9.07693ZM12.7198 12.8206H7.45491C6.50653 12.8206 6.50653 14.2431 7.45491 14.2431H12.7198C13.6681 14.2431 13.6681 12.8206 12.7198 12.8206Z" fill="currentColor"/>
+</svg>

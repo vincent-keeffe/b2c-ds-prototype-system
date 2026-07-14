@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   VS Design System — GT Walsheim webfonts (ship in every package)
+   Vince, July 7 2026. The four role-bound system weights only:
+   Regular 400 · Medium 500 · Bold 700 · Black 900. No obliques/condensed
+   in product UI (GT Walsheim only, weight is role-bound — typography.md).
+
+   Dual src covers both package layouts — browsers try in order:
+     flat platform bundle:      assets/fonts/…
+     nested combined package:   ../shared/assets/fonts/… (relative to tokens/)
+   Consumers at other depths: copy these rules and adjust the url() prefix.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: "GT Walsheim";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/GT-Walsheim-Regular.woff2") format("woff2"),
+       url("../shared/assets/fonts/GT-Walsheim-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "GT Walsheim";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/GT-Walsheim-Medium.woff2") format("woff2"),
+       url("../shared/assets/fonts/GT-Walsheim-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "GT Walsheim";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/GT-Walsheim-Bold.woff2") format("woff2"),
+       url("../shared/assets/fonts/GT-Walsheim-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "GT Walsheim";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/GT-Walsheim-Black.woff2") format("woff2"),
+       url("../shared/assets/fonts/GT-Walsheim-Black.woff2") format("woff2");
+}

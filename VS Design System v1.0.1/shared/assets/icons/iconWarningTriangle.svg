@@ -1,0 +1,8 @@
+<!-- VS Design System — Warning icon (alerts: warning variant)
+     Token-bound color: --vs-color-warning (#E8A93A). Render at 20×20 in alerts.
+     Source: uploaded by Vince, April 2026. -->
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M11 5.94916L17.9025 17.875H4.09752L11 5.94916ZM11 2.29166L0.916687 19.7083H21.0834L11 2.29166Z" fill="currentColor"/>
+  <path d="M11.9167 15.125H10.0834V16.9583H11.9167V15.125Z" fill="currentColor"/>
+  <path d="M11.9167 9.62499H10.0834V14.2083H11.9167V9.62499Z" fill="currentColor"/>
+</svg>

@@ -1,0 +1,6 @@
+<!-- VS Design System — Close icon (plain ✕ — App Bar / dialog / sheet close; FA `xmark` vocabulary, distinct from the ringed iconCloseCircle)
+     Token-bound color: currentColor (inherits from parent text).
+     Native viewBox 0 0 30 30 (as-supplied); renders at the App Bar icon-button glyph size (24px typical). -->
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.35195 7.92148C5.91133 7.48086 5.91133 6.76836 6.35195 6.33242C6.79258 5.89648 7.50508 5.8918 7.94102 6.33242L15.0191 13.4105L22.0973 6.33242C22.5379 5.8918 23.2504 5.8918 23.6863 6.33242C24.1223 6.77305 24.127 7.48555 23.6863 7.92148L16.6082 14.9996L23.6863 22.0777C24.127 22.5184 24.127 23.2309 23.6863 23.6668C23.2457 24.1027 22.5332 24.1074 22.0973 23.6668L15.0191 16.5887L7.94102 23.6668C7.50039 24.1074 6.78789 24.1074 6.35195 23.6668C5.91602 23.2262 5.91133 22.5137 6.35195 22.0777L13.4301 14.9996L6.35195 7.92148Z" fill="currentColor"/>
+</svg>

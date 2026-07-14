@@ -1,0 +1,7 @@
+<!-- VS Design System — Warning icon, circle style (alerts/cards: warning variant)
+     Token-bound color: --vs-color-warning / on-warning-container. Render 20–24px.
+     Default warning glyph (circle-exclamation). iconWarningTriangle is the high-emphasis / page-banner variant.
+     Reconciled June 2026: this is the former iconErrorCircle art, renamed to its true role. -->
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10.0833 13.75H11.9166V15.5833H10.0833V13.75ZM10.0833 6.41666H11.9166V11.9167H10.0833V6.41666ZM10.9908 1.83333C5.93081 1.83333 1.83331 5.93999 1.83331 11C1.83331 16.06 5.93081 20.1667 10.9908 20.1667C16.06 20.1667 20.1666 16.06 20.1666 11C20.1666 5.93999 16.06 1.83333 10.9908 1.83333ZM11 18.3333C6.94831 18.3333 3.66665 15.0517 3.66665 11C3.66665 6.94833 6.94831 3.66666 11 3.66666C15.0516 3.66666 18.3333 6.94833 18.3333 11C18.3333 15.0517 15.0516 18.3333 11 18.3333Z" fill="currentColor"/>
+</svg>

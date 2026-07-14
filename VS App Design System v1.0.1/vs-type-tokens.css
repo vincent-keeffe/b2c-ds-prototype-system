@@ -1,0 +1,761 @@
+/* ================================================================
+   VIVID SEATS TYPE SYSTEM — DESIGN TOKENS
+   CSS Custom Properties · v2.0 · March 2026
+
+   Scale:     √φ  (r = 1.27202)
+   Base:      16px = 1rem = step 0
+   Typeface:  GT Walsheim
+
+   TOKEN ANATOMY
+   ─────────────────────────────────────────────────────────────
+   --t-{role}-size             Integer rem baseline (use by default)
+   --t-{role}-size-precise     Formula-exact rem (use for sub-pixel overrides)
+   --t-{role}-lh               Line-height (unitless)
+   --t-{role}-ls               Letter-spacing
+   --t-{role}-w                Font-weight (primary / minimum weight for this role)
+   --t-{role}-w-{variant}      Font-weight variant (reg/med/bold/blk — only heavier-than-default)
+   --t-{role}-sb               Space-before  (margin-top)
+   --t-{role}-sa               Space-after   (margin-bottom)
+   --t-{role}-lw               Max-width     (line-width in ch units)
+   --t-{role}--editorial-sb    Editorial / long-form space-before
+   --t-{role}--editorial-sa    Editorial / long-form space-after
+   --t-{role}--mkt-sb          Marketing / campaign space-before
+   --t-{role}--mkt-sa          Marketing / campaign space-after
+   --t-{role}-link-td           Link text-decoration        (underline)
+   --t-{role}-link-tdt          Link text-decoration-thickness
+   --t-{role}-link-tdo          Link text-underline-offset
+   --t-{role}-link-tdsi         Link text-decoration-skip-ink (auto)
+   --t-{role}-caps-ls          All-caps letter-spacing (φ-exponential offset nano–minor; flat +0.040 body+)
+   --t-{role}-caps-tt          All-caps text-transform (uppercase)
+   --t-{role}-caps-lh          All-caps line-height    (φ-compressed, integer-rounded: Δ = −2–3px)
+
+   SCALE STRATEGY
+   ─────────────────────────────────────────────────────────────
+   Size tokens use whole-integer rem values derived by rounding
+   each formula output to the nearest integer (with one deliberate
+   exception: detail at 0.75rem/12px rather than 0.8125rem/13px,
+   which better preserves step ratios across the small-text zone).
+
+   Sub-pixel precision tokens (--t-{role}-size-precise) hold the
+   exact rem formula values. Use these for specific display headlines,
+   key art, or editorial contexts where optical precision matters
+   more than foundational cleanliness.
+
+   Usage:
+     font-size: var(--t-display-size);           /* integer baseline 
+     font-size: var(--t-display-size-precise);   /* formula-exact override 
+
+   USAGE EXAMPLES
+   ─────────────────────────────────────────────────────────────
+   font-size:      var(--t-body-size);
+   line-height:    var(--t-body-lh);
+   letter-spacing: var(--t-body-ls);
+   font-weight:    var(--t-body-w);
+   margin-top:     var(--t-body-sb);
+   margin-bottom:  var(--t-body-sa);
+   max-width:      var(--t-body-lw);
+
+   All-caps variant:
+   letter-spacing: var(--t-detail-caps-ls);
+   text-transform: var(--t-detail-caps-tt);
+
+   Sub-pixel override:
+   font-size:      var(--t-heading-size-precise);
+
+   Link variant:
+   text-decoration:           var(--t-body-link-td);
+   text-decoration-thickness: var(--t-body-link-tdt);
+   text-underline-offset:     var(--t-body-link-tdo);
+   text-decoration-skip-ink:  var(--t-body-link-tdsi);
+
+   Editorial spacing:
+   margin-top:     var(--t-title--editorial-sb);
+   margin-bottom:  var(--t-title--editorial-sa);
+
+   STEP REFERENCE
+   ─────────────────────────────────────────────────────────────
+   nano      −2.0    0.625rem  (10px · precise: 0.61813rem)    Legal · notification numbers  [Reg 400]
+   detail    −1.5    0.75rem  (12px · precise: 0.69688rem)   Overline · tags · minor pill  [Reg 400]
+   minor     −0.5    0.875rem  (14px · precise: 0.88688rem)   Secondary body · supporting info
+   body       0.0    1rem  (16px)                              Default paragraph
+   subhead   +0.5    1.125rem  (18px · precise: 1.12813rem)   Card subtitle · lead-in copy
+   heading   +1.0    1.25rem  (20px · precise: 1.27188rem)   Section heading · card title
+   title     +2.0    1.625rem  (26px · precise: 1.61813rem ≈ φ)   Page title · feature title
+   prime     +3.0    2.0625rem  (33px · precise: 2.05813rem)   Primary heading
+   display   +4.0    2.625rem  (42px · precise: 2.61813rem ≈ φ²)   Campaign headline · hero
+   billboard +5.0    3.3125rem  (53px · precise: 3.33rem)   Large display · key art
+   campaign  +6.0    4.25rem  (68px · precise: 4.23625rem ≈ φ³)   Brand expression
+   stage     +7.0    5.375rem  (86px · precise: 5.38813rem)   Brand expression · event scale
+   arena     +8.0    6.875rem  (110px · precise: 6.85438rem ≈ φ⁴)   Graphic / iconic use only
+
+   FORMULAS
+   ─────────────────────────────────────────────────────────────
+   CAPS LS (body–arena):  ls_caps = ls + 0.040em  (universal flat offset)
+   CAPS LS (nano–minor):  ls_caps = ls + 0.040×φ^|step|  (φ-exponential, steeper at small sizes)
+                          nano: ×φ²=+0.105  detail: ×φ¹·⁵=+0.082  minor: ×√φ=+0.051
+   LS UI zone (steps ≤ +3):  −0.042 × ln(fs/16)
+   LS Display/Brand (+4–+8): −0.005 × (step + 1)  [linear, step-number-based]
+   LH: clamp(1.05, r^(k × 16/fs), 1.65)  where k = 1.5723
+   LH note: LH tokens are integer-leading values: round(formula_lh × fs_px) / fs_px
+             Nano clamped to 1.600 (16px); tag raw 1.655 → 20px; ceiling no longer used directly.
+   ================================================================ */
+
+:root {
+
+   /* ============================================================
+     FOUNDATION
+     ============================================================ */
+
+   --t-family: 'GT-Walsheim', sans-serif;
+   --t-base-size: 16px;
+   /* html base font-size — 1rem = 16px */
+
+   --t-w-regular: 400;
+   --t-w-medium: 500;
+   --t-w-bold: 700;
+   --t-w-black: 900;
+
+   /* ── Link underline foundation ────────────────────────────── */
+   --t-link-td: underline;
+   --t-link-tdsi: auto;
+   /* skip-ink: breaks underline around descenders (g, p, y, j, q) */
+
+   /* ── Link thickness by weight ─────────────────────────────
+      Base: 0.08em (~r/16). Heavier weights get proportionally
+      thicker underlines to match increased stroke density.
+      Multipliers: ×1.00 reg, ×1.10 med, ×1.25 bold, ×1.40 blk */
+   --t-link-tdt-reg: 0.080em;
+   --t-link-tdt-med: 0.088em;
+   --t-link-tdt-bold: 0.100em;
+   --t-link-tdt-blk: 0.112em;
+
+   /* ── Link offset by weight ────────────────────────────────
+      Heavier strokes need slightly more clearance so the
+      underline doesn't crowd the baseline.
+      Body+ base: 0.12em. Nano–minor base: 0.14em.
+      Additions: +0.000 reg, +0.005 med, +0.010 bold, +0.015 blk */
+   --t-link-tdo-reg: 0.120em;
+   --t-link-tdo-med: 0.125em;
+   --t-link-tdo-bold: 0.130em;
+   --t-link-tdo-blk: 0.135em;
+   --t-link-tdo-sm-reg: 0.140em;
+   --t-link-tdo-sm-med: 0.145em;
+   --t-link-tdo-sm-bold: 0.150em;
+   --t-link-tdo-sm-blk: 0.155em;
+
+
+   /* ============================================================
+     NANO  ·  Step −2.0  ·  0.625rem  (10px)
+     Legal copy · Notification numbers — absolute minimum UI size
+     ============================================================ */
+
+   --t-nano-size: 0.625rem;
+   --t-nano-size-precise: 0.61813rem;
+   --t-nano-lh: 1.6000;
+   /* integer leading: 16px / 10 = 8/5  (raw clamped: 1.831) */
+   --t-nano-ls: 0.03500em;
+   /* reg — base */
+   --t-nano-w: var(--t-w-regular);
+   /* reg — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+
+   --t-nano-link-td: var(--t-link-td);
+   --t-nano-link-tdt: var(--t-link-tdt-reg);
+   /* nano default: Reg 400 → ×1.00 = 0.080em */
+   --t-nano-link-tdo: var(--t-link-tdo-sm-reg);
+   /* small-size tier + reg: 0.14 + 0.000 = 0.140em */
+   --t-nano-link-tdsi: var(--t-link-tdsi);
+
+   --t-nano-caps-ls: 0.13972em;
+   /* Option D: ls(0.03500) + 0.040×φ²  = +0.10472 offset */
+   --t-nano-caps-lh: 1.4000;
+   /* B: 1 + (LH−1)÷φ  → 14px at 10px  (Δ −2px) */
+   --t-nano-caps-tt: uppercase;
+
+
+   /* ============================================================
+     DETAIL  ·  Step −1.5  ·  0.75rem  (12px)
+     Overline · tags · minor pill
+     ============================================================ */
+
+   --t-detail-size: 0.75rem;
+   --t-detail-size-precise: 0.69688rem;
+   --t-detail-lh: 1.6667;
+   /* integer leading: 20px / 12 = 5/3  (raw clamped: 1.655) */
+   --t-detail-ls: 0.02800em;
+   /* reg — base */
+   --t-detail-w: var(--t-w-regular);
+   /* reg — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+   --t-detail-sb: 4px;
+   --t-detail-sa: 4px;
+   --t-detail-lw: 65ch;
+   /* 55–65ch range — fine print / legal */
+
+   --t-detail--editorial-sb: 4px;
+   --t-detail--editorial-sa: 4px;
+   --t-detail--mkt-sb: 4px;
+   --t-detail--mkt-sa: 4px;
+
+   --t-detail-link-td: var(--t-link-td);
+   --t-detail-link-tdt: var(--t-link-tdt-reg);
+   /* detail default: Reg 400 → ×1.00 = 0.080em */
+   --t-detail-link-tdo: var(--t-link-tdo-sm-reg);
+   /* small-size tier + reg: 0.14 + 0.000 = 0.140em */
+   --t-detail-link-tdsi: var(--t-link-tdsi);
+
+   --t-detail-caps-ls: 0.11033em;
+   /* Option D: ls(0.02800) + 0.040×φ¹·⁵ = +0.08233 offset */
+   --t-detail-caps-lh: 1.4167;
+   /* B: 1 + (LH−1)÷φ  → 17px at 12px  (Δ −3px) */
+   --t-detail-caps-tt: uppercase;
+
+
+   /* ============================================================
+     MINOR  ·  Step −0.5  ·  0.875rem  (14px)
+     Secondary body · meta text · supporting info
+     ============================================================ */
+
+   --t-minor-size: 0.875rem;
+   --t-minor-size-precise: 0.88688rem;
+   --t-minor-lh: 1.5714;
+   /* integer leading: 22px / 14 = 11/7  (raw: 1.540) */
+   --t-minor-ls: 0.00561em;
+   --t-minor-w: var(--t-w-regular);
+   /* reg — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+   --t-minor-sb: 4px;
+   --t-minor-sa: 4px;
+   --t-minor-lw: 70ch;
+   /* 60–70ch range — secondary body / meta */
+
+   --t-minor--editorial-sb: 4px;
+   --t-minor--editorial-sa: 4px;
+   --t-minor--mkt-sb: 4px;
+   --t-minor--mkt-sa: 4px;
+
+   --t-minor-link-td: var(--t-link-td);
+   --t-minor-link-tdt: var(--t-link-tdt-reg);
+   /* minor default: Reg 400 → ×1.00 = 0.080em */
+   --t-minor-link-tdo: var(--t-link-tdo-sm-reg);
+   /* small-size tier + reg: 0.14 + 0.000 = 0.140em */
+   --t-minor-link-tdsi: var(--t-link-tdsi);
+
+   --t-minor-caps-ls: 0.05649em;
+   /* Option D: ls(0.00561) + 0.040×√φ   = +0.05088 offset */
+   --t-minor-caps-lh: 1.3571;
+   /* B: 1 + (LH−1)÷φ  → 19px at 14px  (Δ −3px) */
+   --t-minor-caps-tt: uppercase;
+
+
+   /* ============================================================
+     BODY  ·  Step 0  ·  1rem  (16px)
+     Default paragraph · running text
+     Note: body is the scale anchor — 1rem (16px) is exact. No change.
+     ============================================================ */
+
+   --t-body-size: 1rem;
+   --t-body-size-precise: 1rem;
+   --t-body-lh: 1.4375;
+   /* integer leading: 23px / 16          (raw: 1.459) */
+   --t-body-ls: 0.01000em;
+   /* reg — base */
+   --t-body-w: var(--t-w-regular);
+   /* reg — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+   --t-body-sb: 0;
+   --t-body-sa: 12px;
+   --t-body-lw: 65ch;
+   /* Bringhurst ideal — 65–75ch range */
+
+   --t-body--editorial-sb: 0;
+   --t-body--editorial-sa: 16px;
+   --t-body--mkt-sb: 0;
+   --t-body--mkt-sa: 20px;
+
+   --t-body-link-td: var(--t-link-td);
+   --t-body-link-tdt: var(--t-link-tdt-reg);
+   /* body default: Reg 400 → ×1.00 = 0.080em */
+   --t-body-link-tdo: var(--t-link-tdo-reg);
+   /* body+ tier + reg: 0.12 + 0.000 = 0.120em */
+   --t-body-link-tdsi: var(--t-link-tdsi);
+
+   --t-body-caps-ls: 0.05000em;
+   --t-body-caps-lh: 1.2500;
+   /* B: 1 + (LH−1)÷φ  → 20px at 16px  (Δ −3px) */
+   --t-body-caps-tt: uppercase;
+
+
+   /* ============================================================
+     SUBHEAD  ·  Step +0.5  ·  1.125rem  (18px)
+     Card subtitle · lead-in copy · introductory paragraph
+     ============================================================ */
+
+   --t-subhead-size: 1.125rem;
+   --t-subhead-size-precise: 1.12813rem;
+   --t-subhead-lh: 1.3889;
+   /* integer leading: 25px / 18          (raw: 1.399) */
+   --t-subhead-ls: +0.00005em;
+   /* med — base */
+   --t-subhead-w: var(--t-w-medium);
+   /* med — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+   --t-subhead-sb: 12px;
+   --t-subhead-sa: 8px;
+   --t-subhead-lw: 65ch;
+   /* 55–65ch range — lead-in / deck copy */
+   --t-subhead-tw: pretty;
+
+   --t-subhead--editorial-sb: 24px;
+   --t-subhead--editorial-sa: 16px;
+   --t-subhead--mkt-sb: 40px;
+   --t-subhead--mkt-sa: 24px;
+
+   --t-subhead-link-td: var(--t-link-td);
+   --t-subhead-link-tdt: var(--t-link-tdt-med);
+   /* subhead default: Med 500 → ×1.10 = 0.088em */
+   --t-subhead-link-tdo: var(--t-link-tdo-med);
+   /* body+ tier + med: 0.12 + 0.005 = 0.125em */
+   --t-subhead-link-tdsi: var(--t-link-tdsi);
+
+   --t-subhead-caps-ls: 0.04005em;
+   --t-subhead-caps-ls-blk: 0.05505em;
+   /* black weight — caps LS for Subhead Black variant */
+   --t-subhead-caps-lh: 1.2222;
+   /* B: 1 + (LH−1)÷φ  → 22px at 18px  (Δ −3px) */
+   --t-subhead-caps-tt: uppercase;
+
+
+   /* ============================================================
+     HEADING  ·  Step +1.0  ·  1.25rem  (20px)
+     Section heading · card title
+     ============================================================ */
+
+   --t-heading-size: 1.25rem;
+   --t-heading-size-precise: 1.27188rem;
+   --t-heading-lh: 1.3500;
+   /* integer leading: 27px / 20          (raw: 1.353) */
+   --t-heading-ls: -0.00437em;
+   /* med — base */
+   --t-heading-w: var(--t-w-medium);
+   /* med — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+   --t-heading-sb: 16px;
+   --t-heading-sa: 8px;
+   --t-heading-lw: 55ch;
+   /* 45–55ch range — section headings */
+   --t-heading-tw: pretty;
+
+   --t-heading--editorial-sb: 32px;
+   --t-heading--editorial-sa: 24px;
+   --t-heading--mkt-sb: 48px;
+   --t-heading--mkt-sa: 40px;
+
+   --t-heading-link-td: var(--t-link-td);
+   --t-heading-link-tdt: var(--t-link-tdt-med);
+   /* heading default: Med 500 → ×1.10 = 0.088em */
+   --t-heading-link-tdo: var(--t-link-tdo-med);
+   /* body+ tier + med: 0.12 + 0.005 = 0.125em */
+   --t-heading-link-tdsi: var(--t-link-tdsi);
+
+   --t-heading-caps-ls: 0.03563em;
+   --t-heading-caps-ls-blk: 0.05063em;
+   /* black weight — caps LS for Heading Black variant */
+   --t-heading-caps-lh: 1.2000;
+   /* B: 1 + (LH−1)÷φ  → 24px at 20px  (Δ −3px) */
+   --t-heading-caps-tt: uppercase;
+
+
+   /* ============================================================
+     TITLE  ·  Step +2.0  ·  1.625rem  (26px)
+     Page title · feature title
+     ============================================================ */
+
+   --t-title-size: 1.625rem;
+   --t-title-size-precise: 1.61813rem;
+   --t-title-lh: 1.2692;
+   /* integer leading: 33px / 26          (raw: 1.262) */
+   --t-title-ls: -0.00839em;
+   /* bold — base */
+   --t-title-w: var(--t-w-bold);
+   /* bold — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+   --t-title-sb: 24px;
+   --t-title-sa: 16px;
+   --t-title-lw: 45ch;
+   /* 35–45ch range — page titles */
+   --t-title-tw: pretty;
+
+   --t-title--editorial-sb: 40px;
+   --t-title--editorial-sa: 32px;
+   --t-title--mkt-sb: 64px;
+   --t-title--mkt-sa: 48px;
+
+   --t-title-link-td: var(--t-link-td);
+   --t-title-link-tdt: var(--t-link-tdt-bold);
+   /* title default: Bold 700 → ×1.25 = 0.100em */
+   --t-title-link-tdo: var(--t-link-tdo-bold);
+   /* body+ tier + bold: 0.12 + 0.010 = 0.130em */
+   --t-title-link-tdsi: var(--t-link-tdsi);
+
+   --t-title-caps-ls: 0.03161em;
+   /* bold weight — base caps LS */
+   --t-title-caps-ls-med: 0.02461em;
+   /* medium weight — caps LS for Title Medium variant */
+   --t-title-caps-lh: 1.1538;
+   /* B: 1 + (LH−1)÷φ  → 30px at 26px  (Δ −3px) */
+   --t-title-caps-tt: uppercase;
+
+
+   /* ============================================================
+     PRIME  ·  Step +3.0  ·  2.0625rem  (33px)
+     Primary heading · largest UI heading
+     ============================================================ */
+
+   --t-prime-size: 2.0625rem;
+   --t-prime-size-precise: 2.05813rem;
+   --t-prime-lh: 1.2121;
+   /* integer leading: 40px / 33          (raw: 1.201) */
+   --t-prime-ls: -0.01840em;
+   /* bold — base */
+   --t-prime-w: var(--t-w-bold);
+   /* bold — primary weight · variants: see WEIGHT VARIANT TOKENS section */
+   --t-prime-sb: 28px;
+   --t-prime-sa: 20px;
+   --t-prime-lw: 30ch;
+   /* verdict: 30ch — shorter measure creates gravitas */
+   --t-prime-tw: pretty;
+
+   --t-prime--editorial-sb: 48px;
+   --t-prime--editorial-sa: 36px;
+   --t-prime--mkt-sb: 80px;
+   --t-prime--mkt-sa: 56px;
+
+   --t-prime-link-td: var(--t-link-td);
+   --t-prime-link-tdt: var(--t-link-tdt-bold);
+   /* prime default: Bold 700 → ×1.25 = 0.100em */
+   --t-prime-link-tdo: var(--t-link-tdo-bold);
+   /* body+ tier + bold: 0.12 + 0.010 = 0.130em */
+   --t-prime-link-tdsi: var(--t-link-tdsi);
+
+   --t-prime-caps-ls: 0.02160em;
+   --t-prime-caps-lh: 1.1212;
+   /* B: 1 + (LH−1)÷φ  → 37px at 33px  (Δ −3px) */
+   --t-prime-caps-tt: uppercase;
+
+
+   /* ============================================================
+     DISPLAY  ·  Step +4.0  ·  2.625rem  (42px)
+     Campaign headline · hero — Display/Brand zone begins
+     LS formula switches to linear: −0.005 × (step + 1)
+     LS and LH values are stable — formula outputs are step-based.
+     ============================================================ */
+
+   --t-display-size: 2.625rem;
+   --t-display-size-precise: 2.61813rem;
+   --t-display-lh: 1.1429;
+   /* integer leading: 48px / 42 = 8/7   (raw: 1.155) */
+   --t-display-ls: -0.00500em;
+   /* blk — base */
+   --t-display-w: var(--t-w-black);
+   --t-display-sb: 32px;
+   --t-display-sa: 24px;
+   --t-display-lw: 30ch;
+   /* 20–30ch range — campaign headline */
+   --t-display-tw: balance;
+
+   --t-display--editorial-sb: 56px;
+   --t-display--editorial-sa: 44px;
+   --t-display--mkt-sb: 88px;
+   --t-display--mkt-sa: 72px;
+
+   --t-display-link-td: var(--t-link-td);
+   --t-display-link-tdt: var(--t-link-tdt-blk);
+   /* display default: Blk 900 → ×1.40 = 0.112em */
+   --t-display-link-tdo: var(--t-link-tdo-blk);
+   /* body+ tier + blk: 0.12 + 0.015 = 0.135em */
+   --t-display-link-tdsi: var(--t-link-tdsi);
+
+   --t-display-caps-ls: 0.03500em;
+   --t-display-caps-lh: 1.0952;
+   /* B: 1 + (LH−1)÷φ  → 46px at 42px  (Δ −2px) */
+   --t-display-caps-tt: uppercase;
+
+
+   /* ============================================================
+     BILLBOARD  ·  Step +5.0  ·  3.3125rem  (53px)
+     Large display · key art headline
+     ============================================================ */
+
+   --t-billboard-size: 3.3125rem;
+   --t-billboard-size-precise: 3.33rem;
+   --t-billboard-lh: 1.1132;
+   /* integer leading: 59px / 53          (raw: 1.121) */
+   --t-billboard-ls: -0.01000em;
+   /* blk — base */
+   --t-billboard-w: var(--t-w-black);
+   --t-billboard-sb: 36px;
+   --t-billboard-sa: 28px;
+   --t-billboard-lw: 22ch;
+   /* 15–22ch range — large display */
+   --t-billboard-tw: balance;
+
+   --t-billboard--editorial-sb: 64px;
+   --t-billboard--editorial-sa: 52px;
+   --t-billboard--mkt-sb: 104px;
+   --t-billboard--mkt-sa: 88px;
+
+   --t-billboard-link-td: var(--t-link-td);
+   --t-billboard-link-tdt: var(--t-link-tdt-blk);
+   /* billboard default: Blk 900 → ×1.40 = 0.112em */
+   --t-billboard-link-tdo: var(--t-link-tdo-blk);
+   /* body+ tier + blk: 0.12 + 0.015 = 0.135em */
+   --t-billboard-link-tdsi: var(--t-link-tdsi);
+
+   --t-billboard-caps-ls: 0.03000em;
+   --t-billboard-caps-lh: 1.0755;
+   /* B: 1 + (LH−1)÷φ  → 57px at 53px  (Δ −2px) */
+   --t-billboard-caps-tt: uppercase;
+
+
+   /* ============================================================
+     CAMPAIGN  ·  Step +6.0  ·  4.25rem  (68px)
+     Brand expression · campaign scale
+     ============================================================ */
+
+   --t-campaign-size: 4.25rem;
+   --t-campaign-size-precise: 4.23625rem;
+   --t-campaign-lh: 1.0882;
+   /* integer leading: 74px / 68 = 37/34 (raw: 1.093) */
+   --t-campaign-ls: -0.01500em;
+   /* blk — base */
+   --t-campaign-w: var(--t-w-black);
+   --t-campaign-sb: 44px;
+   --t-campaign-sa: 36px;
+   --t-campaign-lw: 18ch;
+   /* 10–18ch range — brand expression */
+   --t-campaign-tw: balance;
+
+   --t-campaign--editorial-sb: 80px;
+   --t-campaign--editorial-sa: 64px;
+   --t-campaign--mkt-sb: 128px;
+   --t-campaign--mkt-sa: 104px;
+
+   --t-campaign-link-td: var(--t-link-td);
+   --t-campaign-link-tdt: var(--t-link-tdt-blk);
+   /* campaign default: Blk 900 → ×1.40 = 0.112em */
+   --t-campaign-link-tdo: var(--t-link-tdo-blk);
+   /* body+ tier + blk: 0.12 + 0.015 = 0.135em */
+   --t-campaign-link-tdsi: var(--t-link-tdsi);
+
+   --t-campaign-caps-ls: 0.02500em;
+   --t-campaign-caps-lh: 1.0588;
+   /* B: 1 + (LH−1)÷φ  → 72px at 68px  (Δ −2px) */
+   --t-campaign-caps-tt: uppercase;
+
+
+   /* ============================================================
+     STAGE  ·  Step +7.0  ·  5.375rem  (86px)
+     Brand expression · event scale
+     Note: caps-ls = +0.015em — base LS −0.025 + flat +0.040 offset
+     ============================================================ */
+
+   --t-stage-size: 5.375rem;
+   --t-stage-size-precise: 5.38813rem;
+   --t-stage-lh: 1.0698;
+   /* integer leading: 92px / 86 = 46/43 (raw: 1.073) */
+   --t-stage-ls: -0.02500em;
+   /* blk — base */
+   --t-stage-w: var(--t-w-black);
+   --t-stage-sb: 52px;
+   --t-stage-sa: 40px;
+   --t-stage-lw: 14ch;
+   /* 8–14ch range — brand expression */
+   --t-stage-tw: balance;
+
+   --t-stage--editorial-sb: 100px;
+   --t-stage--editorial-sa: 80px;
+   --t-stage--mkt-sb: 160px;
+   --t-stage--mkt-sa: 128px;
+
+   --t-stage-link-td: var(--t-link-td);
+   --t-stage-link-tdt: var(--t-link-tdt-blk);
+   /* stage default: Blk 900 → ×1.40 = 0.112em */
+   --t-stage-link-tdo: var(--t-link-tdo-blk);
+   /* body+ tier + blk: 0.12 + 0.015 = 0.135em */
+   --t-stage-link-tdsi: var(--t-link-tdsi);
+
+   --t-stage-caps-ls: 0.01500em;
+   --t-stage-caps-lh: 1.0465;
+   /* B: 1 + (LH−1)÷φ  → 90px at 86px  (Δ −2px) */
+   --t-stage-caps-tt: uppercase;
+
+
+   /* ============================================================
+     ARENA  ·  Step +8.0  ·  6.875rem  (110px)
+     Graphic and iconic use only
+     Note: caps-ls = +0.015em — base LS −0.025 + flat +0.040 offset.
+     ============================================================ */
+
+   --t-arena-size: 6.875rem;
+   --t-arena-size-precise: 6.85438rem;
+   --t-arena-lh: 1.0545;
+   /* integer leading: 116px / 110 = 58/55 (raw: 1.057) */
+   --t-arena-ls: -0.02500em;
+   /* blk — base */
+   --t-arena-w: var(--t-w-black);
+   --t-arena-sb: 64px;
+   --t-arena-sa: 48px;
+   --t-arena-lw: 12ch;
+   /* 6–12ch range — graphic / iconic only */
+   --t-arena-tw: balance;
+
+   --t-arena--editorial-sb: 128px;
+   --t-arena--editorial-sa: 100px;
+   --t-arena--mkt-sb: 200px;
+   --t-arena--mkt-sa: 160px;
+
+   --t-arena-link-td: var(--t-link-td);
+   --t-arena-link-tdt: var(--t-link-tdt-blk);
+   /* arena default: Blk 900 → ×1.40 = 0.112em */
+   --t-arena-link-tdo: var(--t-link-tdo-blk);
+   /* body+ tier + blk: 0.12 + 0.015 = 0.135em */
+   --t-arena-link-tdsi: var(--t-link-tdsi);
+
+   --t-arena-caps-ls: 0.01500em;
+   --t-arena-caps-lh: 1.0364;
+   /* B: 1 + (LH−1)÷φ  → 114px at 110px (Δ −2px) */
+   --t-arena-caps-tt: uppercase;
+
+
+   /* ─────────────────────────────────────────────────────────────────────────
+   WEIGHT-SPECIFIC LETTER-SPACING  (Option A)
+   Base token = minimum available weight for that zone.
+   Heavier-than-minimum variants carry a named suffix.
+
+   Zone minimums:
+     Nano → Body        reg  (Regular 400)  — +0.000em modifier
+     Subhead → Heading  med  (Medium  500)  — +0.005em modifier
+     Title → Prime      bold (Bold    700)  — +0.012em modifier
+     Display → Arena    blk  (Black   900)  — +0.020em modifier · single weight, no variants
+
+   Token pattern:   --t-{role}-ls-{name}
+   Base (minimum):  --t-{role}-ls   (no suffix)
+   ───────────────────────────────────────────────────────────────────────── */
+
+   /* Modifier constants */
+   --t-w-ls-reg: 0.000em;
+   /* Regular  400 — formula baseline */
+   --t-w-ls-med: 0.005em;
+   /* Medium   500 — modest offset */
+   --t-w-ls-bold: 0.012em;
+   /* Bold     700 — notable counter compression */
+   --t-w-ls-blk: 0.020em;
+   /* Black    900 — maximum optical density */
+
+   /* ── Nano · 10px · min: reg ──────────────────────────────────────────── */
+   /* base: --t-nano-ls = +0.03500em (reg) */
+   --t-nano-ls-med: +0.04000em;
+   --t-nano-ls-bold: +0.04700em;
+
+   /* ── Detail · 12px · min: reg ────────────────────────────────────────── */
+   /* base: --t-detail-ls = +0.02800em (reg) */
+   --t-detail-ls-med: +0.03300em;
+   --t-detail-ls-bold: +0.04000em;
+
+   /* ── Minor · 14px · min: reg ─────────────────────────────────────────── */
+   /* base: --t-minor-ls = +0.00561em (reg) */
+   --t-minor-ls-med: +0.01061em;
+   --t-minor-ls-bold: +0.01761em;
+
+   /* ── Body · 16px · min: reg ──────────────────────────────────────────── */
+   /* base: --t-body-ls = +0.01000em (reg) */
+   --t-body-ls-med: +0.01500em;
+   --t-body-ls-bold: +0.02200em;
+
+   /* ── Subhead · 18px · min: med ───────────────────────────────────────── */
+   /* base: --t-subhead-ls = +0.00005em (med) */
+   --t-subhead-ls-bold: +0.00705em;
+   --t-subhead-ls-blk: +0.01505em;
+
+   /* ── Heading · 20px · min: med ───────────────────────────────────────── */
+   /* base: --t-heading-ls = −0.00437em (med) */
+   --t-heading-ls-bold: +0.00263em;
+   --t-heading-ls-blk: +0.01063em;
+
+   /* ── Title · 26px · primary: bold · medium variant available ──────────── */
+   /* base: --t-title-ls = −0.00839em (bold) */
+   --t-title-ls-med: -0.01539em;
+   --t-title-ls-blk: -0.00039em;
+
+   /* ── Prime · 33px · min: bold ────────────────────────────────────────── */
+   /* base: --t-prime-ls = −0.01840em (bold) */
+   --t-prime-ls-blk: -0.01040em;
+
+   /* ── Display → Arena · min: blk · single weight, no variants ────────── */
+   /* --t-display-ls:   −0.00500em  (blk, base) defined above */
+   /* --t-billboard-ls: −0.01000em  (blk, base) defined above */
+   /* --t-campaign-ls:  −0.01500em  (blk, base) defined above */
+   /* --t-stage-ls:     −0.02500em  (blk, base) defined above */
+   /* --t-arena-ls:     −0.02500em  (blk, base) defined above */
+
+
+   /* ─────────────────────────────────────────────────────────────────────────
+   WEIGHT VARIANT TOKENS  —  --t-{role}-w-{variant}
+   These mirror the weight aliases in _vs-type.scss, exposing them at the
+   CSS custom property level for Figma token consumers and raw CSS usage.
+
+   Convention:
+   - --t-{role}-w          = primary / minimum weight for that role (no suffix)
+   - --t-{role}-w-{variant} = heavier variant only (no token for default weight)
+   - Suffix key: reg / med / bold / blk
+   - Display → Arena: single weight (Black 900) only — no variants needed
+
+   Zone overview:
+     Nano           Reg  400 primary  · med, bold available above
+     Detail         Reg  400 primary  · med, bold available above
+     Minor          Reg  400 primary  · med, bold available above
+     Body           Reg  400 primary  · med, bold available above
+     Subhead        Med  500 primary  · bold, blk available above
+     Heading        Med  500 primary  · bold, blk available above
+     Title          Bold 700 primary  · med below, blk above
+     Prime          Bold 700 primary  · blk above
+     Display–Arena  Blk  900 only     · no variants
+   ───────────────────────────────────────────────────────────────────────── */
+
+   /* ── Nano · Reg 400 primary ──────────────────────────────────────────── */
+   /* --t-nano-w = Reg 400  (defined in role block above) */
+   --t-nano-w-med:  var(--t-w-medium);
+   --t-nano-w-bold: var(--t-w-bold);
+
+   /* ── Detail · Reg 400 primary ────────────────────────────────────────── */
+   /* --t-detail-w = Reg 400  (defined in role block above) */
+   --t-detail-w-med:  var(--t-w-medium);
+   --t-detail-w-bold: var(--t-w-bold);
+
+   /* ── Minor · Reg 400 primary ─────────────────────────────────────────── */
+   /* --t-minor-w = Reg 400  (defined in role block above) */
+   --t-minor-w-med:  var(--t-w-medium);
+   --t-minor-w-bold: var(--t-w-bold);
+
+   /* ── Body · Reg 400 primary ──────────────────────────────────────────── */
+   /* --t-body-w = Reg 400  (defined in role block above) */
+   --t-body-w-med:  var(--t-w-medium);
+   --t-body-w-bold: var(--t-w-bold);
+
+   /* ── Subhead · Med 500 primary ───────────────────────────────────────── */
+   /* --t-subhead-w = Med 500  (defined in role block above) */
+   --t-subhead-w-bold: var(--t-w-bold);
+   --t-subhead-w-blk:  var(--t-w-black);
+
+   /* ── Heading · Med 500 primary ───────────────────────────────────────── */
+   /* --t-heading-w = Med 500  (defined in role block above) */
+   --t-heading-w-bold: var(--t-w-bold);
+   --t-heading-w-blk:  var(--t-w-black);
+
+   /* ── Title · Bold 700 primary ────────────────────────────────────────── */
+   /* --t-title-w = Bold 700  (defined in role block above) */
+   --t-title-w-med: var(--t-w-medium);
+   --t-title-w-blk: var(--t-w-black);
+
+   /* ── Prime · Bold 700 primary ────────────────────────────────────────── */
+   /* --t-prime-w = Bold 700  (defined in role block above) */
+   --t-prime-w-blk: var(--t-w-black);
+
+   /* ── Display → Arena · Blk 900 only · no variants ───────────────────── */
+   /* --t-display-w through --t-arena-w = Blk 900  (defined in role blocks above) */
+
+}

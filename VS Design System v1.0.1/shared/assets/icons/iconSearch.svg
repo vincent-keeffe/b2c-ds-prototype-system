@@ -1,0 +1,7 @@
+<!-- VS Design System — Search icon (magnifier / discovery signifier)
+     Token-bound color: currentColor (inherits from parent text).
+     Body tier, 20×20 grid (~2px optical padding). Render at 20px default.
+     Source: extracted + normalized from `design system app/search-bar/Search Bar.svg`, May 2026. -->
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M13.446 8.471C13.446 7.151 12.922 5.886 11.989 4.952C11.055 4.019 9.79 3.494 8.47 3.494C7.15 3.494 5.884 4.019 4.951 4.952C4.017 5.886 3.493 7.151 3.493 8.471C3.493 9.792 4.017 11.056 4.951 11.991C5.884 12.924 7.15 13.448 8.47 13.448C9.79 13.448 11.055 12.924 11.989 11.991C12.922 11.056 13.446 9.792 13.446 8.471ZM12.485 13.545C11.384 14.418 9.988 14.941 8.47 14.941C4.896 14.941 2.0 12.045 2.0 8.471C2.0 4.897 4.896 2.001 8.47 2.001C12.044 2.001 14.939 4.897 14.939 8.471C14.939 9.989 14.417 11.386 13.543 12.487L17.708 16.652C18.0 16.943 18.0 17.417 17.708 17.707C17.415 17.996 16.943 17.999 16.653 17.707L12.485 13.545Z" fill="currentColor"/>
+</svg>

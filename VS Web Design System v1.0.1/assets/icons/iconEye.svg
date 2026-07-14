@@ -1,0 +1,10 @@
+<!-- VS Design System — Eye icon (urgency banner: live viewing variant)
+     Material-style visibility: outer almond with iris cut-out + filled iris.
+     Inherits currentColor — variant token cascades from .vs-urgency--live.
+     Render at 16×16 in urgency banners. Source: VS-authored, April 2026. -->
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Almond/lens outline with hole punched for iris (even-odd fill) -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 5C7 5 2.73 8.11 1 12.5 2.73 16.89 7 20 12 20s9.27-3.11 11-7.5C21.27 8.11 17 5 12 5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" fill="currentColor"/>
+  <!-- Iris -->
+  <circle cx="12" cy="12.5" r="2.5" fill="currentColor"/>
+</svg>

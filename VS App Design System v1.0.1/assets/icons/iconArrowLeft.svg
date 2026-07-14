@@ -1,0 +1,6 @@
+<!-- VS Design System — Arrow Left (back) nav icon, line style
+     32×32 viewBox · Token-bound color: currentColor.
+     App Bar Content-Left "Button (default)" — system back. -->
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.17 16.87C4.935 16.64 4.8 16.33 4.8 16C4.8 15.67 4.935 15.36 5.17 15.13L13.97 6.73001C14.45 6.27001 15.21 6.29001 15.665 6.77001C16.12 7.25001 16.105 8.01001 15.625 8.46501L8.995 14.8H26C26.665 14.8 27.2 15.335 27.2 16C27.2 16.665 26.665 17.2 26 17.2H8.995L15.63 23.53C16.11 23.99 16.125 24.745 15.67 25.225C15.215 25.705 14.455 25.72 13.975 25.265L5.175 16.865L5.17 16.87Z" fill="currentColor"/>
+</svg>

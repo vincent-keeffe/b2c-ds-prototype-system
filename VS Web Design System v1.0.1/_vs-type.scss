@@ -1,0 +1,613 @@
+// =============================================================================
+// VS Type System — SCSS Application Mixins
+// v2.0 · March 2026 · √φ Scale
+//
+// Requires: vs-type-tokens.css loaded before this is used.
+// No hardcoded values — all properties reference CSS custom properties.
+//
+// ─────────────────────────────────────────────────────────────────────────────
+// MIXIN SIGNATURE
+//
+//   @mixin t-{role}($caps: false, $weight: null, $link: false)
+//
+//   $caps     false            Base LS, no text-transform
+//             true             Caps-LS, caps-LH, text-transform: uppercase
+//
+//   $weight   null             Role default  (--t-{role}-w)
+//             'regular'        var(--t-w-regular)  400
+//             'medium'         var(--t-w-medium)   500
+//             'bold'           var(--t-w-bold)     700
+//             'black'          var(--t-w-black)    900
+//
+//   $link     false            No underline
+//             true             Adds text-decoration: underline with controlled
+//                              thickness, offset, and skip-ink from link tokens.
+//                              Variable weight: thickness and offset scale with
+//                              the active weight (×1.00/×1.10/×1.25/×1.40 thick,
+//                              +0.000/+0.005/+0.010/+0.015em offset).
+//                              Two-tier offset base: 0.14em (nano–minor), 0.12em (body+).
+//
+// ─────────────────────────────────────────────────────────────────────────────
+// SPACING — PHASE 2
+//
+//   Space-before and space-after tokens are defined in vs-type-tokens.css
+//   for all roles across three contexts (UI default, editorial, marketing).
+//   Spacing output is not yet wired into these mixins. It will be integrated
+//   in phase 2 via a $spacing parameter using the _t-spacing helper below.
+//
+//   Spacing tokens for reference:
+//     --t-{role}-sb / --t-{role}-sa                  Product UI default
+//     --t-{role}--editorial-sb / --editorial-sa      Editorial / long-form
+//     --t-{role}--mkt-sb / --mkt-sa                  Marketing / campaign
+//
+// ─────────────────────────────────────────────────────────────────────────────
+// USAGE EXAMPLES
+//
+//   // Default role style
+//   .card-title      { @include t-heading; }
+//
+//   // Caps variant
+//   .section-label   { @include t-detail($caps: true); }
+//
+//   // Weight override
+//   .button-label    { @include t-minor($weight: 'medium'); }
+//
+//   // Link variant
+//   .inline-link     { @include t-body($link: true); }
+//
+//   // Named aliases (most common patterns)
+//   .button-label    { @include t-minor-medium; }
+//   .badge           { @include t-detail; }
+//   .text-link       { @include t-body-link; }
+//   .bold-link       { @include t-body-bold-link; }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+// FONT FAMILY
+//   Intentionally excluded from individual mixins — set once on a shared
+//   ancestor rather than repeating on every element:
+//
+//   body { font-family: var(--t-family); }
+// =============================================================================
+
+
+// ─── internal helper · link underline ─────────────────────────────────────────
+// Outputs controlled underline properties from link tokens.
+//
+// When $weight is null (default), uses per-role tokens which already encode
+// the role's primary weight (e.g. --t-body-link-tdt = var(--t-link-tdt-reg)).
+//
+// When $weight is explicitly passed (weight override), resolves directly to
+// the weight-specific foundation token. Offset tier (body+ vs small) is
+// determined by $role membership in the small-size set (nano, detail, minor).
+
+@mixin _t-link($role, $weight: null) {
+  text-decoration:         var(--t-#{$role}-link-td);
+  text-decoration-skip-ink: var(--t-#{$role}-link-tdsi);
+
+  @if $weight {
+    // Weight override — resolve to foundation tokens directly
+    $wt: $weight;
+    @if $wt == 'regular' { $wt: 'reg'; }
+    @else if $wt == 'medium' { $wt: 'med'; }
+    @else if $wt == 'bold' { $wt: 'bold'; }
+    @else if $wt == 'black' { $wt: 'blk'; }
+
+    text-decoration-thickness: var(--t-link-tdt-#{$wt});
+
+    // Small-size tier: nano, detail, minor
+    @if $role == 'nano' or $role == 'detail' or $role == 'minor' {
+      text-underline-offset: var(--t-link-tdo-sm-#{$wt});
+    } @else {
+      text-underline-offset: var(--t-link-tdo-#{$wt});
+    }
+  } @else {
+    // Default — per-role tokens (encode primary weight)
+    text-decoration-thickness: var(--t-#{$role}-link-tdt);
+    text-underline-offset:     var(--t-#{$role}-link-tdo);
+  }
+}
+
+
+// ─── internal helper · phase 2 ───────────────────────────────────────────────
+// Reserved for spacing integration. Not called by any mixin yet.
+// When phase 2 lands, add $spacing parameter to each role mixin and
+// call @include _t-spacing($role, $spacing) when $spacing is truthy.
+
+@mixin _t-spacing($role, $context) {
+  $ctx: if($context == true, 'ui', $context);
+
+  @if $ctx == 'editorial' {
+    margin-top:    var(--t-#{$role}--editorial-sb);
+    margin-bottom: var(--t-#{$role}--editorial-sa);
+  } @else if $ctx == 'mkt' {
+    margin-top:    var(--t-#{$role}--mkt-sb);
+    margin-bottom: var(--t-#{$role}--mkt-sa);
+  } @else {
+    margin-top:    var(--t-#{$role}-sb);
+    margin-bottom: var(--t-#{$role}-sa);
+  }
+}
+
+
+// =============================================================================
+// ROLE MIXINS
+// =============================================================================
+
+
+// ─── nano · step −2.0 · 10px · 400 Regular ──────────────────────────────────
+// Legal copy · notification numbers — absolute minimum UI size.
+// No spacing tokens defined for this role.
+
+@mixin t-nano($caps: false, $weight: null, $link: false) {
+  font-size: var(--t-nano-size);
+
+  @if $caps {
+    line-height:    var(--t-nano-caps-lh);
+    letter-spacing: var(--t-nano-caps-ls);
+    text-transform: var(--t-nano-caps-tt);
+  } @else {
+    line-height:    var(--t-nano-lh);
+    letter-spacing: var(--t-nano-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-nano-w); }
+
+  @if $link { @include _t-link('nano', $weight); }
+}
+
+
+// ─── detail · step −1.5 · 12px · 400 Regular ────────────────────────────────
+// Overline · tags · minor pill
+
+@mixin t-detail($caps: false, $weight: null, $link: false) {
+  font-size: var(--t-detail-size);
+
+  @if $caps {
+    line-height:    var(--t-detail-caps-lh);
+    letter-spacing: var(--t-detail-caps-ls);
+    text-transform: var(--t-detail-caps-tt);
+  } @else {
+    line-height:    var(--t-detail-lh);
+    letter-spacing: var(--t-detail-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-detail-w); }
+
+  @if $link { @include _t-link('detail', $weight); }
+}
+
+
+// ─── minor · step −0.5 · 14px · 400 Regular ─────────────────────────────────
+// Secondary body · meta text · supporting info
+
+@mixin t-minor($caps: false, $weight: null, $link: false) {
+  font-size: var(--t-minor-size);
+
+  @if $caps {
+    line-height:    var(--t-minor-caps-lh);
+    letter-spacing: var(--t-minor-caps-ls);
+    text-transform: var(--t-minor-caps-tt);
+  } @else {
+    line-height:    var(--t-minor-lh);
+    letter-spacing: var(--t-minor-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-minor-w); }
+
+  @if $link { @include _t-link('minor', $weight); }
+}
+
+
+// ─── body · step 0.0 · 16px · 400 Regular ───────────────────────────────────
+// Default paragraph · running text
+
+@mixin t-body($caps: false, $weight: null, $link: false) {
+  font-size: var(--t-body-size);
+
+  @if $caps {
+    line-height:    var(--t-body-caps-lh);
+    letter-spacing: var(--t-body-caps-ls);
+    text-transform: var(--t-body-caps-tt);
+  } @else {
+    line-height:    var(--t-body-lh);
+    letter-spacing: var(--t-body-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-body-w); }
+
+  @if $link { @include _t-link('body', $weight); }
+}
+
+
+// ─── subhead · step +0.5 · 18px · 500 Medium ────────────────────────────────
+// Card subtitle · lead-in copy · introductory paragraph
+
+@mixin t-subhead($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-subhead-size);
+  text-wrap:  var(--t-subhead-tw);
+
+  @if $caps {
+    line-height:    var(--t-subhead-caps-lh);
+    letter-spacing: var(--t-subhead-caps-ls);
+    text-transform: var(--t-subhead-caps-tt);
+  } @else {
+    line-height:    var(--t-subhead-lh);
+    letter-spacing: var(--t-subhead-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-subhead-w); }
+
+  @if $link { @include _t-link('subhead', $weight); }
+}
+
+
+// ─── heading · step +1.0 · 20px · 500 Medium ────────────────────────────────
+// Section heading · card title
+
+@mixin t-heading($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-heading-size);
+  text-wrap:  var(--t-heading-tw);
+
+  @if $caps {
+    line-height:    var(--t-heading-caps-lh);
+    letter-spacing: var(--t-heading-caps-ls);
+    text-transform: var(--t-heading-caps-tt);
+  } @else {
+    line-height:    var(--t-heading-lh);
+    letter-spacing: var(--t-heading-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-heading-w); }
+
+  @if $link { @include _t-link('heading', $weight); }
+}
+
+
+// ─── title · step +2.0 · 26px · 700 Bold ────────────────────────────────────
+// Page title · feature title
+
+@mixin t-title($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-title-size);
+  text-wrap:  var(--t-title-tw);
+
+  @if $caps {
+    line-height:    var(--t-title-caps-lh);
+    letter-spacing: var(--t-title-caps-ls);
+    text-transform: var(--t-title-caps-tt);
+  } @else {
+    line-height:    var(--t-title-lh);
+    letter-spacing: var(--t-title-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-title-w); }
+
+  @if $link { @include _t-link('title', $weight); }
+}
+
+
+// ─── prime · step +3.0 · 33px · 700 Bold ────────────────────────────────────
+// Primary heading · largest UI heading
+
+@mixin t-prime($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-prime-size);
+  text-wrap:  var(--t-prime-tw);
+
+  @if $caps {
+    line-height:    var(--t-prime-caps-lh);
+    letter-spacing: var(--t-prime-caps-ls);
+    text-transform: var(--t-prime-caps-tt);
+  } @else {
+    line-height:    var(--t-prime-lh);
+    letter-spacing: var(--t-prime-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-prime-w); }
+
+  @if $link { @include _t-link('prime', $weight); }
+}
+
+
+// ─── display · step +4.0 · 42px · 900 Black ─────────────────────────────────
+// Campaign headline · hero · Display/Brand zone begins
+
+@mixin t-display($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-display-size);
+  text-wrap:  var(--t-display-tw);
+
+  @if $caps {
+    line-height:    var(--t-display-caps-lh);
+    letter-spacing: var(--t-display-caps-ls);
+    text-transform: var(--t-display-caps-tt);
+  } @else {
+    line-height:    var(--t-display-lh);
+    letter-spacing: var(--t-display-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-display-w); }
+
+  @if $link { @include _t-link('display', $weight); }
+}
+
+
+// ─── billboard · step +5.0 · 53px · 900 Black ───────────────────────────────
+// Large display · key art headline
+
+@mixin t-billboard($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-billboard-size);
+  text-wrap:  var(--t-billboard-tw);
+
+  @if $caps {
+    line-height:    var(--t-billboard-caps-lh);
+    letter-spacing: var(--t-billboard-caps-ls);
+    text-transform: var(--t-billboard-caps-tt);
+  } @else {
+    line-height:    var(--t-billboard-lh);
+    letter-spacing: var(--t-billboard-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-billboard-w); }
+
+  @if $link { @include _t-link('billboard', $weight); }
+}
+
+
+// ─── campaign · step +6.0 · 68px · 900 Black ────────────────────────────────
+// Brand expression · campaign scale
+
+@mixin t-campaign($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-campaign-size);
+  text-wrap:  var(--t-campaign-tw);
+
+  @if $caps {
+    line-height:    var(--t-campaign-caps-lh);
+    letter-spacing: var(--t-campaign-caps-ls);
+    text-transform: var(--t-campaign-caps-tt);
+  } @else {
+    line-height:    var(--t-campaign-lh);
+    letter-spacing: var(--t-campaign-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-campaign-w); }
+
+  @if $link { @include _t-link('campaign', $weight); }
+}
+
+
+// ─── stage · step +7.0 · 86px · 900 Black ───────────────────────────────────
+// Brand expression · event scale
+
+@mixin t-stage($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-stage-size);
+  text-wrap:  var(--t-stage-tw);
+
+  @if $caps {
+    line-height:    var(--t-stage-caps-lh);
+    letter-spacing: var(--t-stage-caps-ls);
+    text-transform: var(--t-stage-caps-tt);
+  } @else {
+    line-height:    var(--t-stage-lh);
+    letter-spacing: var(--t-stage-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-stage-w); }
+
+  @if $link { @include _t-link('stage', $weight); }
+}
+
+
+// ─── arena · step +8.0 · 110px · 900 Black ──────────────────────────────────
+// Graphic and iconic use only
+
+@mixin t-arena($caps: false, $weight: null, $link: false) {
+  font-size:  var(--t-arena-size);
+  text-wrap:  var(--t-arena-tw);
+
+  @if $caps {
+    line-height:    var(--t-arena-caps-lh);
+    letter-spacing: var(--t-arena-caps-ls);
+    text-transform: var(--t-arena-caps-tt);
+  } @else {
+    line-height:    var(--t-arena-lh);
+    letter-spacing: var(--t-arena-ls);
+  }
+
+  @if $weight { font-weight: var(--t-w-#{$weight}); }
+  @else        { font-weight: var(--t-arena-w); }
+
+  @if $link { @include _t-link('arena', $weight); }
+}
+
+
+// =============================================================================
+// NAMED WEIGHT ALIASES
+//
+// Shorthand for the most common real-world weight overrides.
+// Covers cases where a role's default weight needs to shift for a specific
+// component context — e.g. minor token at 500 for buttons/chips, body token
+// at 500 for UI title roles (M3 Title Medium mapping).
+//
+// All aliases pass through $caps unchanged.
+// =============================================================================
+
+// ── body  (default: 400 Regular) ─────────────────────────────────────────────
+@mixin t-body-medium($caps: false) {
+  @include t-body($caps, 'medium');
+}
+@mixin t-body-bold($caps: false) {
+  @include t-body($caps, 'bold');
+}
+
+// ── minor  (default: 400 Regular) ────────────────────────────────────────────
+// Medium is standard for interactive controls: buttons, tabs, chips, nav labels
+@mixin t-minor-medium($caps: false) {
+  @include t-minor($caps, 'medium');
+}
+@mixin t-minor-bold($caps: false) {
+  @include t-minor($caps, 'bold');
+}
+
+// ── detail  (default: 500 Medium) ────────────────────────────────────────────
+// Bold for strongly emphasized tags or overlines
+@mixin t-detail-bold($caps: false) {
+  @include t-detail($caps, 'bold');
+}
+
+// ── subhead  (default: 500 Medium) ───────────────────────────────────────────
+@mixin t-subhead-bold($caps: false) {
+  @include t-subhead($caps, 'bold');
+}
+// Black variant — overrides LS since base mixin applies med-weight LS.
+@mixin t-subhead-black($caps: false) {
+  @include t-subhead($caps, 'black');
+  @if $caps {
+    letter-spacing: var(--t-subhead-caps-ls-blk);
+  } @else {
+    letter-spacing: var(--t-subhead-ls-blk);
+  }
+}
+
+// ── heading  (default: 500 Medium) ───────────────────────────────────────────
+@mixin t-heading-bold($caps: false) {
+  @include t-heading($caps, 'bold');
+}
+// Black variant — overrides LS since base mixin applies med-weight LS.
+@mixin t-heading-black($caps: false) {
+  @include t-heading($caps, 'black');
+  @if $caps {
+    letter-spacing: var(--t-heading-caps-ls-blk);
+  } @else {
+    letter-spacing: var(--t-heading-ls-blk);
+  }
+}
+
+// ── title  (default: 700 Bold) ──────────────────────────────────────────────
+// Medium variant for less prominent page titles / feature headings.
+// Overrides LS from base mixin because title base LS is calibrated for bold.
+@mixin t-title-medium($caps: false) {
+  @include t-title($caps, 'medium');
+  @if $caps {
+    letter-spacing: var(--t-title-caps-ls-med);
+  } @else {
+    letter-spacing: var(--t-title-ls-med);
+  }
+}
+@mixin t-title-black($caps: false) {
+  @include t-title($caps, 'black');
+}
+
+
+// =============================================================================
+// NAMED LINK ALIASES
+//
+// Shorthand for the link variant at each role. All aliases pass through
+// $caps and $weight unchanged. Link is sentence-case only — not combined
+// with caps. Weight+link combos are supported (e.g. t-body-bold-link).
+//
+// Chain order convention: role → weight → link
+// =============================================================================
+
+// ── nano (default: 700 Bold) ─────────────────────────────────────────────────
+@mixin t-nano-link($caps: false) {
+  @include t-nano($caps, $link: true);
+}
+
+// ── detail (default: 500 Medium) ─────────────────────────────────────────────
+@mixin t-detail-link($caps: false) {
+  @include t-detail($caps, $link: true);
+}
+@mixin t-detail-bold-link($caps: false) {
+  @include t-detail($caps, 'bold', $link: true);
+}
+
+// ── minor (default: 400 Regular) ─────────────────────────────────────────────
+@mixin t-minor-link($caps: false) {
+  @include t-minor($caps, $link: true);
+}
+@mixin t-minor-medium-link($caps: false) {
+  @include t-minor($caps, 'medium', $link: true);
+}
+@mixin t-minor-bold-link($caps: false) {
+  @include t-minor($caps, 'bold', $link: true);
+}
+
+// ── body (default: 400 Regular) ──────────────────────────────────────────────
+@mixin t-body-link($caps: false) {
+  @include t-body($caps, $link: true);
+}
+@mixin t-body-medium-link($caps: false) {
+  @include t-body($caps, 'medium', $link: true);
+}
+@mixin t-body-bold-link($caps: false) {
+  @include t-body($caps, 'bold', $link: true);
+}
+
+// ── subhead (default: 500 Medium) ────────────────────────────────────────────
+@mixin t-subhead-link($caps: false) {
+  @include t-subhead($caps, $link: true);
+}
+@mixin t-subhead-bold-link($caps: false) {
+  @include t-subhead($caps, 'bold', $link: true);
+}
+
+// ── heading (default: 500 Medium) ────────────────────────────────────────────
+@mixin t-heading-link($caps: false) {
+  @include t-heading($caps, $link: true);
+}
+@mixin t-heading-bold-link($caps: false) {
+  @include t-heading($caps, 'bold', $link: true);
+}
+
+// ── title (default: 700 Bold) ────────────────────────────────────────────────
+@mixin t-title-link($caps: false) {
+  @include t-title($caps, $link: true);
+}
+@mixin t-title-medium-link($caps: false) {
+  @include t-title($caps, 'medium', $link: true);
+  @if $caps {
+    letter-spacing: var(--t-title-caps-ls-med);
+  } @else {
+    letter-spacing: var(--t-title-ls-med);
+  }
+}
+
+// ── prime (default: 700 Bold) ────────────────────────────────────────────────
+@mixin t-prime-link($caps: false) {
+  @include t-prime($caps, $link: true);
+}
+
+// ── display (default: 900 Black) ─────────────────────────────────────────────
+@mixin t-display-link($caps: false) {
+  @include t-display($caps, $link: true);
+}
+
+// ── billboard (default: 900 Black) ───────────────────────────────────────────
+@mixin t-billboard-link($caps: false) {
+  @include t-billboard($caps, $link: true);
+}
+
+// ── campaign (default: 900 Black) ────────────────────────────────────────────
+@mixin t-campaign-link($caps: false) {
+  @include t-campaign($caps, $link: true);
+}
+
+// ── stage (default: 900 Black) ───────────────────────────────────────────────
+@mixin t-stage-link($caps: false) {
+  @include t-stage($caps, $link: true);
+}
+
+// ── arena (default: 900 Black) ───────────────────────────────────────────────
+@mixin t-arena-link($caps: false) {
+  @include t-arena($caps, $link: true);
+}

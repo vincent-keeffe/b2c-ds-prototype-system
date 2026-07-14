@@ -1,0 +1,6 @@
+<!-- VS Design System — Chevron Right icon (drilldown / card-nav chevron; FA `chevron-right` vocabulary)
+     Token-bound color: currentColor (inherits from parent text).
+     Native viewBox 0 0 14 14 (as-supplied); renders at the consuming control's icon size (20px typical). -->
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.40398 2.33776C3.01345 1.98114 3.01345 1.39566 3.40398 1.03904C3.78537 0.690763 4.39786 0.690763 4.77925 1.03904L10.596 6.35069C10.9865 6.70731 10.9865 7.2928 10.596 7.64942L4.77925 12.9611C4.39786 13.3093 3.78537 13.3093 3.40398 12.9611C3.01345 12.6045 3.01345 12.019 3.40398 11.6623L8.50959 7.00005L3.40398 2.33776Z" fill="currentColor"/>
+</svg>

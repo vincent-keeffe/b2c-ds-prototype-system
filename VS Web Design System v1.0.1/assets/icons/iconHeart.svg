@@ -1,0 +1,8 @@
+<!-- VS Design System — Heart icon (favorite toggle — Product/Performer Card + list-item favorite buttons)
+     Canonical favorite glyph promoted from components-product-card.md §9 (app package), July 2026 — never redraw or substitute.
+     Token-bound color: currentColor (inherits from parent text). ONE path for both states:
+     Off renders it stroked/unfilled, On renders the SAME path filled — a CSS recolor, no separate filled asset.
+     Render at 16px inside the 32px favorite circle (system-wide favorite base). -->
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 17.2l-1-0.9C5.1 12.8 2.6 10.5 2.6 7.7c0-2.2 1.8-4 4-4 1.3 0 2.5 0.6 3.4 1.6 0.9-1 2.1-1.6 3.4-1.6 2.2 0 4 1.8 4 4 0 2.8-2.5 5.1-6.4 8.6l-1 0.9z" fill="currentColor"/>
+</svg>

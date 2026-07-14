@@ -1,0 +1,18 @@
+<!-- VS Design System — Trending-down icon (urgency banner: price-drop variant)
+     Stroked chart line: starts upper-left, dips to mid-bottom, blip up, then drops
+     to lower-right — communicates "prices fell". Inherits currentColor.
+     Render at 16×16 in urgency banners. Source: VS-authored, April 2026. -->
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M3 7l5 5 4-4 6 6"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <!-- Down-right arrowhead at terminus (closing the trend) -->
+  <path d="M14 14h4v-4"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        transform="translate(3.5 0)"/>
+</svg>

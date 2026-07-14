@@ -1,0 +1,9 @@
+<!-- VS Design System — Close/Clear icon (✕ inside a ring; "clear input" affordance)
+     Token-bound color: currentColor (inherits from parent control color).
+     Body tier, 20×20 grid (full-bleed ring, ~2px padding). Render at 20px default.
+     Source: extracted + normalized from `design system app/search-bar/Search Bar.svg`, May 2026.
+     Semantic note: generic clear/dismiss glyph — renders in the control's accent (Cobalt in Search Bar).
+     Distinct from iconErrorCircle (the error-red circle-X). -->
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10.0 3.5C11.724 3.5 13.378 4.185 14.596 5.404C15.815 6.623 16.5 8.276 16.5 10.0C16.5 11.724 15.815 13.377 14.596 14.596C13.378 15.815 11.724 16.5 10.0 16.5C8.276 16.5 6.622 15.815 5.404 14.596C4.185 13.377 3.5 11.724 3.5 10.0C3.5 8.276 4.185 6.623 5.404 5.404C6.622 4.185 8.276 3.5 10.0 3.5ZM10.0 18.0C12.122 18.0 14.157 17.157 15.657 15.657C17.157 14.157 18.0 12.122 18.0 10.0C18.0 7.878 17.157 5.843 15.657 4.343C14.157 2.843 12.122 2.0 10.0 2.0C7.878 2.0 5.843 2.843 4.343 4.343C2.843 5.843 2.0 7.878 2.0 10.0C2.0 12.122 2.843 14.157 4.343 15.657C5.843 17.157 7.878 18.0 10.0 18.0ZM7.469 7.469C7.175 7.762 7.175 8.238 7.469 8.528L8.938 9.997L7.469 11.466C7.175 11.759 7.175 12.234 7.469 12.525C7.762 12.816 8.238 12.819 8.528 12.525L9.997 11.056L11.466 12.525C11.759 12.819 12.234 12.819 12.525 12.525C12.816 12.231 12.818 11.756 12.525 11.466L11.056 9.997L12.525 8.528C12.818 8.234 12.818 7.759 12.525 7.469C12.231 7.178 11.756 7.175 11.466 7.469L9.997 8.938L8.528 7.469C8.234 7.175 7.759 7.175 7.469 7.469Z" fill="currentColor"/>
+</svg>

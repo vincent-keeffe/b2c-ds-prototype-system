@@ -1,0 +1,6 @@
+<!-- VS Design System — Check icon (urgency banner: confirmed-sales variant)
+     Plain check, no surrounding circle. Token-bound color: --vs-color-on-success-container.
+     Render at 16×16 in urgency banners. -->
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M6.4 11.05L3.35 8L4.4 6.95L6.4 8.95L11.6 3.75L12.65 4.8L6.4 11.05Z" fill="currentColor"/>
+</svg>

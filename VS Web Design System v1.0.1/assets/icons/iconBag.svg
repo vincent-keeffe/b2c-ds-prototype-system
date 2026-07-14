@@ -1,0 +1,6 @@
+<!-- VS Design System — Bag (Shop) nav icon, line style
+     24×24 viewBox (nav-tier — larger than the 20×20 body-tier convention).
+     Token-bound color: currentColor (inherits from parent text). -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 7.5V9H14V7.5C14 6.39687 13.1031 5.5 12 5.5C10.8969 5.5 10 6.39687 10 7.5ZM8.5 10.5H6.5V17C6.5 17.8281 7.17188 18.5 8 18.5H16C16.8281 18.5 17.5 17.8281 17.5 17V10.5H15.5V12.25C15.5 12.6656 15.1656 13 14.75 13C14.3344 13 14 12.6656 14 12.25V10.5H10V12.25C10 12.6656 9.66563 13 9.25 13C8.83437 13 8.5 12.6656 8.5 12.25V10.5ZM8.5 9V7.5C8.5 5.56562 10.0656 4 12 4C13.9344 4 15.5 5.56562 15.5 7.5V9H17.5C18.3281 9 19 9.67188 19 10.5V17C19 18.6562 17.6562 20 16 20H8C6.34375 20 5 18.6562 5 17V10.5C5 9.67188 5.67188 9 6.5 9H8.5Z" fill="currentColor"/>
+</svg>

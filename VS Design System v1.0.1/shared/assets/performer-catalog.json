@@ -1,0 +1,455 @@
+{
+  "_comment": "VS performer image catalog. HYBRID model: prototyping reads from here first (instant, no network); when a performer isn't listed, scrape it once via the procedure in shared/performer-images.md and append the entry here. Every 'asset' below was live-verified (loads at media.vsstatic.com) on 2026-07-01. Assets-as-is: paths are copied EXACTLY from source, including quirks (e.g. 'smashing-pumkins' typo, '-big-' variants) \u2014 never hand-correct them.",
+  "version": "1.0",
+  "updated": "2026-07-01",
+  "urlPattern": {
+    "template": "https://media.vsstatic.com/image/upload/if_fc_gte_1/g_auto,q_auto,c_fill,w_{W},h_{H}/if_else/g_center,q_auto,c_fill,w_{W},h_{H}/if_end/dpr_auto,f_auto/{asset}",
+    "notes": "Only {W}/{H} change per placement. {asset} = the canonical path stored per performer. Crop is face-aware: g_auto when Cloudinary detects a face, else g_center. dpr_auto + f_auto handle retina and format (webp/avif)."
+  },
+  "placements": {
+    "_comment": "Request sizes per component. Ratios are the load-bearing part (drive the crop); exact px are sensible defaults \u2014 confirm against the component spec when wiring a specific component.",
+    "performer-hero": {
+      "w": 1680,
+      "h": 720,
+      "ratio": "7:3",
+      "use": "Performer / production page hero, wide banner (sports style)"
+    },
+    "concert-hero": {
+      "w": 1080,
+      "h": 1080,
+      "ratio": "1:1",
+      "use": "Concert / artist page hero (square)"
+    },
+    "carousel-hero": {
+      "w": 1600,
+      "h": 900,
+      "ratio": "16:9",
+      "use": "Hero carousel slide"
+    },
+    "marketing-5x4": {
+      "w": 1000,
+      "h": 800,
+      "ratio": "5:4",
+      "use": "Marketing card, landscape"
+    },
+    "marketing-4x5": {
+      "w": 800,
+      "h": 1000,
+      "ratio": "4:5",
+      "use": "Marketing card, portrait"
+    },
+    "product-card": {
+      "w": 800,
+      "h": 800,
+      "ratio": "1:1",
+      "use": "Product card image (confirm ratio per variant)"
+    },
+    "card-large": {
+      "w": 800,
+      "h": 450,
+      "ratio": "16:9",
+      "use": "Large content / production card image"
+    },
+    "card-standard": {
+      "w": 640,
+      "h": 480,
+      "ratio": "4:3",
+      "use": "Standard card image"
+    },
+    "card-square": {
+      "w": 600,
+      "h": 600,
+      "ratio": "1:1",
+      "use": "Square card image"
+    },
+    "thumb": {
+      "w": 312,
+      "h": 312,
+      "ratio": "1:1",
+      "use": "Compact card thumbnail"
+    },
+    "list-thumb": {
+      "w": 156,
+      "h": 156,
+      "ratio": "1:1",
+      "use": "List-item photo (~78px @2x)"
+    },
+    "avatar": {
+      "w": 168,
+      "h": 168,
+      "ratio": "1:1",
+      "use": "Avatar / small circle (~84px @2x)"
+    }
+  },
+  "performers": [
+    {
+      "name": "Detroit Lions",
+      "id": "238",
+      "category": "sports",
+      "group": "NFL",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/238-nfl-detroit-lions/detroit-lions-tickets-4.jpg"
+    },
+    {
+      "name": "Dallas Cowboys",
+      "id": "214",
+      "category": "sports",
+      "group": "NFL",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/214-nfl-dallas-cowboys/dallas-cowboys-big-tickets-4.jpg"
+    },
+    {
+      "name": "Buffalo Bills",
+      "id": "128",
+      "category": "sports",
+      "group": "NFL",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/128-nfl-buffalo-bills/buffalo-bills-big-tickets-4.jpg"
+    },
+    {
+      "name": "Las Vegas Raiders",
+      "id": "626",
+      "category": "sports",
+      "group": "NFL",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/626-nfl-las-vegas-raiders/las-vegas-raiders-tickets-4.jpg"
+    },
+    {
+      "name": "Chicago Bears",
+      "id": "159",
+      "category": "sports",
+      "group": "NFL",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/159-nfl-chicago-bears/chicago-bears-big-tickets-4.jpg"
+    },
+    {
+      "name": "San Francisco 49ers",
+      "id": "758",
+      "category": "sports",
+      "group": "NFL",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/758-nfl-san-francisco-49ers/san-francisco-49ers-big-tickets-4.jpg"
+    },
+    {
+      "name": "Green Bay Packers",
+      "id": "339",
+      "category": "sports",
+      "group": "NFL",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/339-nfl-green-bay-packers/green-bay-packers-big-tickets-4.jpg"
+    },
+    {
+      "name": "Chicago Cubs",
+      "id": "162",
+      "category": "sports",
+      "group": "MLB",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/162-mlb-chicago-cubs/chicago-cubs-tickets-4.jpg"
+    },
+    {
+      "name": "Los Angeles Dodgers",
+      "id": "481",
+      "category": "sports",
+      "group": "MLB",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/481-mlb-los-angeles-dodgers/los-angeles-dodgers-tickets-5.jpg"
+    },
+    {
+      "name": "New York Yankees",
+      "id": "607",
+      "category": "sports",
+      "group": "MLB",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/607-mlb-new-york-yankees/new-york-yankees-tickets-4.jpg"
+    },
+    {
+      "name": "Texas Longhorns",
+      "id": "852",
+      "category": "sports",
+      "group": "NCAAF",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/852-ncaaf-texas-longhorns/texas-longhorns-tickets-2.jpg"
+    },
+    {
+      "name": "Notre Dame Fighting Irish",
+      "id": "618",
+      "category": "sports",
+      "group": "NCAAF",
+      "kind": "team",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/618-ncaaf-notre-dame-fighting-irish/notre-dame-fighting-irish-tickets-3.jpg"
+    },
+    {
+      "name": "FIFA World Cup",
+      "id": "944",
+      "category": "sports",
+      "group": "Soccer",
+      "kind": "event",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/944-world-cup-soccer/fifa-world-cup-tickets-8.jpg"
+    },
+    {
+      "name": "UFC",
+      "id": "1905",
+      "category": "sports",
+      "group": "MMA",
+      "kind": "event",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/1905-ufc/ufc-tickets-1.jpg"
+    },
+    {
+      "name": "US Open Tennis",
+      "id": "901",
+      "category": "sports",
+      "group": "Tennis",
+      "kind": "event",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/901-us-open-tennis/us-open-tennis-tickets-1.jpg"
+    },
+    {
+      "name": "WNBA All-Star Game",
+      "id": "2844",
+      "category": "sports",
+      "group": "WNBA",
+      "kind": "event",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/2844-wnba-all-star-game/wnba-all-star-game-tickets-3.jpg"
+    },
+    {
+      "name": "NASCAR O'Reilly Auto Parts Series",
+      "id": "444841",
+      "category": "sports",
+      "group": "Racing",
+      "kind": "event",
+      "resolve": "fetch",
+      "asset": "hero/event/sports/444841-nascar-oreilly-auto-parts-series/nascar-oreilly-auto-parts-series-tickets-1.jpg"
+    },
+    {
+      "name": "Taylor Swift",
+      "id": "12245",
+      "category": "concerts",
+      "group": "Pop",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/12245-taylor-swift/taylor-swift-tickets-12.jpg"
+    },
+    {
+      "name": "Tate McRae",
+      "id": "120648",
+      "category": "concerts",
+      "group": "Pop",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/120648-tate-mcrae/tate-mcrae-tickets-10.jpg"
+    },
+    {
+      "name": "Charli XCX",
+      "id": "30249",
+      "category": "concerts",
+      "group": "Pop",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/30249-charli-xcx/charli-xcx-tickets-11.jpg"
+    },
+    {
+      "name": "Lorde",
+      "id": "32840",
+      "category": "concerts",
+      "group": "Pop",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/32840-lorde/lorde-tickets-10.jpg"
+    },
+    {
+      "name": "Olivia Dean",
+      "id": "170194",
+      "category": "concerts",
+      "group": "Soul",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/170194-olivia-dean/olivia-dean-tickets-2.jpg"
+    },
+    {
+      "name": "5 Seconds of Summer",
+      "id": "32619",
+      "category": "concerts",
+      "group": "Rock",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/32619-5-seconds-of-summer/5-seconds-of-summer-tickets-8.jpg"
+    },
+    {
+      "name": "The Smashing Pumpkins",
+      "id": "793",
+      "category": "concerts",
+      "group": "Rock",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/793-smashing-pumpkins/smashing-pumkins-tickets-9.jpg"
+    },
+    {
+      "name": "John Summit",
+      "id": "113570",
+      "category": "concerts",
+      "group": "EDM",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/113570-john-summit/john-summit-tickets-1.jpg"
+    },
+    {
+      "name": "The Chainsmokers",
+      "id": "35477",
+      "category": "concerts",
+      "group": "EDM",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/35477-the-chainsmokers/the-chainsmokers-tickets-12.jpg"
+    },
+    {
+      "name": "Andrea Bocelli",
+      "id": "32",
+      "category": "concerts",
+      "group": "Classical",
+      "kind": "artist",
+      "resolve": "fetch",
+      "asset": "hero/event/concerts/32-andrea-bocelli/andrea-bocelli-tickets-7.jpg"
+    },
+    {
+      "name": "Lollapalooza",
+      "id": "473",
+      "category": "concerts",
+      "group": "Festival",
+      "kind": "festival",
+      "resolve": "browser",
+      "asset": "hero/event/concerts/473-lollapalooza/lollapalooza-tickets-1.jpg"
+    },
+    {
+      "name": "The Phantom of the Opera",
+      "id": "665",
+      "category": "theater",
+      "group": "Musical",
+      "kind": "show",
+      "resolve": "fetch",
+      "asset": "hero/event/theater/665-phantom-of-the-opera/phantom-of-the-opera-tickets-1.jpg"
+    },
+    {
+      "name": "Hamilton",
+      "id": "40710",
+      "category": "theater",
+      "group": "Musical",
+      "kind": "show",
+      "resolve": "fetch",
+      "asset": "hero/event/theater/40710-hamilton/hamilton-tickets-1.jpg"
+    },
+    {
+      "name": "The Wizard of Oz at the Sphere",
+      "id": "430993",
+      "category": "theater",
+      "group": "Spectacle",
+      "kind": "show",
+      "resolve": "fetch",
+      "asset": "hero/event/theater/430993-the-wizard-of-oz-at-the-sphere/the-wizard-of-oz-at-the-sphere-tickets-1.jpg"
+    },
+    {
+      "name": "Matt Rife",
+      "id": "118103",
+      "category": "comedy",
+      "group": "Comedy",
+      "kind": "comedian",
+      "resolve": "fetch",
+      "asset": "hero/event/comedy/118103-matt-rife/matt-rife-tickets-3.jpg"
+    },
+    {
+      "name": "Nate Bargatze",
+      "id": "47996",
+      "category": "comedy",
+      "group": "Comedy",
+      "kind": "comedian",
+      "resolve": "fetch",
+      "asset": "hero/event/comedy/47996-nate-bargatze/nate-bargatze-tickets-3.jpg"
+    },
+    {
+      "name": "Leanne Morgan",
+      "id": "48042",
+      "category": "comedy",
+      "group": "Comedy",
+      "kind": "comedian",
+      "resolve": "fetch",
+      "asset": "hero/event/comedy/48042-leanne-morgan/leanne-morgan-tickets-1.jpg"
+    },
+    {
+      "name": "Jo Koy",
+      "id": "18448",
+      "category": "comedy",
+      "group": "Comedy",
+      "kind": "comedian",
+      "resolve": "fetch",
+      "asset": "hero/event/comedy/18448-jo-koy/jo-koy-tickets-4.jpg"
+    },
+    {
+      "name": "Shane Gillis",
+      "id": "103286",
+      "category": "comedy",
+      "group": "Comedy",
+      "kind": "comedian",
+      "resolve": "fetch",
+      "asset": "hero/event/comedy/103286-shane-gillis/shane-gillis-tickets-2.jpg"
+    },
+    {
+      "name": "Matt Matthews",
+      "id": "159281",
+      "category": "comedy",
+      "group": "Comedy",
+      "kind": "comedian",
+      "resolve": "fetch",
+      "asset": "hero/event/comedy/159281-matt-matthews/matt-matthews-tickets-1.jpg"
+    },
+    {
+      "name": "Noah Kahan",
+      "id": 85974,
+      "category": "concerts",
+      "group": "Pop",
+      "kind": "concert",
+      "resolve": [
+        "noah kahan"
+      ],
+      "asset": "hero/event/concerts/85974-noah-kahan/noah-kahan-tickets-6.jpg"
+    },
+    {
+      "name": "Usher",
+      "id": 2654,
+      "category": "concerts",
+      "group": "R&B",
+      "kind": "concert",
+      "resolve": [
+        "usher"
+      ],
+      "asset": "hero/event/concerts/2654-usher/usher-tickets-9.jpg"
+    }
+  ],
+  "growOnDemand": {
+    "_comment": "Known gaps to fill the first time a prototype needs them (hybrid append).",
+    "concerts": [
+      "Hip-Hop/Rap",
+      "Country",
+      "Latin",
+      "R&B"
+    ],
+    "sports": [
+      "NBA",
+      "NHL",
+      "MLS"
+    ]
+  }
+}
